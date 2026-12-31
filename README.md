@@ -1,5 +1,7 @@
 # MLS chapter 2, two pages at a time
 
+![A mug before and after a move, joined by one screw line](docs/part-01/stills/hero.webp)
+
 **[Open the course](https://stardustmodulator.github.io/mls-chapter-2/)**
 
 A free interactive 3D course on chapter 2 of *A Mathematical Introduction to Robotic Manipulation* (MLS). The chapter runs from page 19 to page 80, so it is split into 31 parts of two pages each. Every part is meant to be deep enough for a high school student to master those two pages.
