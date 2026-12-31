@@ -1,0 +1,3 @@
+import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
+export const exe = () => { const r = path.join(os.homedir(), 'Library/Caches/ms-playwright'); const d = fs.readdirSync(r).filter(x => /^chromium-\d+$/.test(x)).sort().at(-1), m = path.join(r, d); const f = fs.readdirSync(m).find(x => x.startsWith('chrome-mac')); const a = fs.readdirSync(path.join(m, f)).find(x => x.endsWith('.app')); return path.join(m, f, a, 'Contents/MacOS', a.replace('.app', '')); };
+export const ARGS = ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--allow-file-access-from-files', '--autoplay-policy=no-user-gesture-required', '--headless=new'];

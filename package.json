@@ -1,0 +1,16 @@
+{
+  "name": "mls-chapter-2-part-01",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "katex": "^0.19.6",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0"
+  },
+  "scripts": {
+    "build": "RELEASE=1 OUT=docs node build.mjs"
+  }
+}

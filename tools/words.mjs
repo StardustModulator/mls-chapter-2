@@ -1,0 +1,4 @@
+// node tools/words.mjs out.json : every line the course can speak, with the key it is looked up by.
+import { chromium } from 'playwright-core'; import fs from 'node:fs'; import path from 'node:path'; import { exe, ARGS } from './browser.mjs';
+const b = await chromium.launch({ executablePath: exe(), headless: true, args: ARGS }), p = await b.newPage(); await p.goto('file://' + path.resolve('dist/index.html') + '?test=1'); await p.waitForFunction(() => window.__reach);
+const L = await p.evaluate(() => { const { app, voiceKey, plainText } = window.__reach, o = {}; for (const s of app.scenes) for (const x of s.beats) { if (x.video) continue; for (const t of [app.spoken(x), x.simple && plainText(x.simple)]) if (t) o[voiceKey(t)] = { id: s.id, t }; } return o; }); fs.writeFileSync(process.argv[2], JSON.stringify(L)); console.log(Object.keys(L).length, 'lines,', Object.values(L).reduce((n, x) => n + x.t.length, 0), 'letters'); await b.close();

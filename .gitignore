@@ -1,0 +1,10 @@
+node_modules/
+dist/
+Reach/
+.w/
+shots/
+research/
+notes/
+__pycache__/
+.DS_Store
+.claude/
